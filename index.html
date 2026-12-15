@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PK2U Entregas Rápidas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calmo e confiável, como o site do vídeo: muito branco, luz suave de fim de tarde
+   IDEA o site de transportadora do vídeo: cabeçalho branco, foto grande do caminhão, faixa de ícones, a câmera que se afasta até o mapa
+   PICTURE estrada ao entardecer em tons de pêssego com o caminhão PK2U; rolando vira um mapa claro com as rotas
+   COLOUR branco, creme #fbf6ef, azul-marinho #1d1c62 para texto e botões, laranja #eb832e só nos detalhes
+   TYPE Poppins 600 (títulos) + DM Sans
+   LAYOUT hero de tela cheia com texto à esquerda e faixa de ícones embaixo; seções brancas e creme alternadas; rodapé marinho */
+:root{color-scheme:light;--bg:#ffffff;--cream:#fbf6ef;--ink:#1d1c3f;--soft:#5d5c78;--line:#e9e5df;--navy:#1d1c62;--or:#eb832e;--orink:#c8621a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,"DM Sans",sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance;color:var(--navy)}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.cream{background:var(--cream)}
+.kick{font-size:15px;font-weight:600;color:var(--orink);margin-bottom:12px}
+.sub{color:var(--soft);margin-top:16px;max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;border:0;font:500 16px Poppins,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;background:var(--navy);color:#fff}
+.btn:hover{background:#2b2a86}
+.btn svg{width:18px;height:18px}
+.link{display:inline-flex;align-items:center;min-height:48px;font:500 16px Poppins,sans-serif;color:var(--navy);text-decoration:none;border-bottom:1.5px solid transparent}
+.link:hover{border-color:var(--or)}
+.btn:focus-visible,.link:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.nav a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px;padding:0 max(5vw,16px);max-width:1300px;margin:0 auto}
+.top img{height:42px;width:auto;display:block}
+.nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);font-size:15px;font-weight:500;color:var(--ink)}
+.nav a{text-decoration:none;padding:8px 0}
+.nav a:hover{color:var(--orink)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px;color:#fff}
+@media(max-width:880px){.nav .hide{display:none}}
+
+/* hero */
+.hero{position:relative;height:250vh;background:var(--cream)}
+.stage{position:sticky;top:68px;height:calc(100svh - 68px);min-height:560px;overflow:hidden}
+@media(max-width:699px){.copy{top:24px}.copy h1{font-size:34px}.copy p{margin-top:12px}.copy .acts{margin-top:18px}}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity}
+#ph1{object-position:52% 60%;transform-origin:56% 63%}
+#ph2{object-position:54% 30%;opacity:0;transform-origin:54% 25%}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(253,248,241,.86) 0%,rgba(253,248,241,.62) 34%,rgba(253,248,241,0) 62%),linear-gradient(180deg,rgba(253,248,241,.35),rgba(253,248,241,0) 40%)}
+.veil.dark{opacity:0;background:linear-gradient(90deg,rgba(14,13,51,.7) 0%,rgba(14,13,51,.35) 45%,rgba(14,13,51,0) 70%)}
+.copy.light h1,.copy.light p{color:#fff}
+.copy.light .kick{color:#f6b679}
+@media(max-width:699px){.veil{background:linear-gradient(180deg,rgba(253,248,241,.9) 0%,rgba(253,248,241,.75) 45%,rgba(253,248,241,0) 70%)}.veil.dark{background:linear-gradient(180deg,rgba(14,13,51,.75) 0%,rgba(14,13,51,.4) 50%,rgba(14,13,51,0) 75%)}#ph1{object-position:60% 60%;top:auto;height:58%}#ph2{object-position:62% 30%}.copy .acts{gap:4px 18px}.copy .link{min-height:44px}}
+.copy{position:absolute;left:max(5vw,16px);top:clamp(32px,8vh,88px);max-width:600px}
+.copy h1{font-size:clamp(38px,5vw,64px)}
+.copy p{font-size:clamp(17px,1.4vw,19px);margin-top:18px;max-width:28em;color:#3d3c5c}
+.copy .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:28px}
+#copy2{opacity:0;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:6px 14px 6px 6px;border-radius:99px;background:rgba(255,255,255,.85);color:var(--ink);font-size:15px;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(29,28,98,.1)}
+.pill b{background:var(--or);color:#fff;border-radius:99px;padding:3px 10px;font:500 13px Poppins,sans-serif;white-space:nowrap}
+.pill:hover{box-shadow:inset 0 0 0 1.5px var(--or)}
+@media(max-width:699px){.pill{display:none}}
+.feat{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid rgba(29,28,98,.08)}
+.feat ul{list-style:none;margin:0 auto;max-width:1200px;padding:18px max(5vw,16px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.feat li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500;line-height:1.3;color:var(--ink)}
+.feat svg{flex:none;width:30px;height:30px;fill:none;stroke:var(--or);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.feat ul{gap:8px;padding:12px 12px}.feat li{flex-direction:column;text-align:center;gap:6px;font-size:13px}.feat svg{width:24px;height:24px}}
+
+/* sobre + números */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.nums div{padding:22px 0;border-bottom:1px solid var(--line)}
+.nums div:nth-child(odd){padding-right:20px;border-right:1px solid var(--line)}
+.nums div:nth-child(even){padding-left:24px}
+.nums b{display:block;font:600 clamp(32px,3.6vw,44px)/1.1 Poppins,sans-serif;color:var(--navy)}
+.nums span{color:var(--soft);font-size:16px}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+
+/* serviços */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.head .sub{margin-top:0;max-width:30em}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.card svg{width:40px;height:40px;fill:none;stroke:var(--or);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;color:var(--soft);font-size:16px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+/* flex */
+.flex{background:#fdf0e2}
+.fx-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,6vw,96px);align-items:start}
+.flex .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+.fx-note{font-size:15px;color:var(--soft)}
+.fx-why{list-style:none;margin:0;padding:0;border-top:1px solid #efd9c1}
+.fx-why li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid #efd9c1}
+.fx-why svg{width:22px;height:22px;fill:none;stroke:var(--or);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
+.fx-why b{display:block;font-weight:600}
+.fx-why span{color:var(--soft);font-size:16px}
+.fx-h{margin:56px 0 20px}
+.fx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.fx-steps li{background:#fff;border-radius:14px;padding:24px;display:grid;gap:10px;align-content:start}
+.fx-steps svg{width:36px;height:36px;fill:none;stroke:var(--or);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fx-steps b{font:600 17px Poppins,sans-serif;color:var(--navy)}
+.fx-steps span{color:var(--soft);font-size:16px}
+@media(max-width:1000px){.fx-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.fx-top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.fx-steps{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid #efd2b3;background:#fff;color:var(--navy);font:500 15px Poppins,sans-serif;cursor:pointer}
+.tabs button:hover{border-color:var(--or)}
+.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.panel{margin-top:16px;background:#fff;border-radius:16px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:start}
+.panel h3{font-size:22px}
+.panel p{color:var(--soft);margin-top:10px}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.panel li{padding-left:20px;position:relative}
+.panel li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--or)}
+.panel .btn{margin-top:22px}
+@media(max-width:820px){.panel{grid-template-columns:minmax(0,1fr)}}
+.faq{display:grid;gap:10px}
+.faq details{background:#fff;border-radius:12px;padding:0 20px}
+.faq summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;color:var(--navy);list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:500 22px Poppins,sans-serif;color:var(--or)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--soft);padding-bottom:18px}
+/* cobertura */
+.cov{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:start}
+.states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.st .uf{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font:600 15px Poppins,sans-serif}
+.st.pt .uf{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.st b{font-weight:600;display:block}
+.st small{color:var(--soft);font-size:15px}
+@media(max-width:820px){.cov{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.states{grid-template-columns:minmax(0,1fr)}}
+
+.mapfig{margin-top:44px;background:var(--cream);border-radius:16px;aspect-ratio:16/9;position:relative;overflow:hidden}
+.mapfig svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:699px){.mapfig{aspect-ratio:3/5}}
+/* anvisa */
+.afe{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.afe li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.afe .cls{font:500 15px Poppins,sans-serif;color:var(--orink);white-space:nowrap}
+.afe small{color:var(--soft);font-size:15px;white-space:nowrap}
+@media(max-width:600px){.afe li{grid-template-columns:90px minmax(0,1fr)}.afe small{grid-column:2}}
+
+/* entregador */
+.drv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.drv ul{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid #ecdcc8}
+.drv li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid #ecdcc8}
+.drv li svg{width:22px;height:22px;fill:none;stroke:var(--or);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
+.drv li b{display:block;font-weight:600}
+.drv li span{color:var(--soft);font-size:16px}
+.drv .btn{margin-top:28px}
+@media(max-width:820px){.drv{grid-template-columns:minmax(0,1fr)}}
+
+/* cotação */
+.ct{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px)}
+.info{display:grid;gap:18px;margin-top:30px}
+.info div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+.info svg{width:40px;height:40px;padding:9px;border-radius:50%;background:var(--cream);fill:none;stroke:var(--orink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.info small{display:block;color:var(--soft);font-size:14px}
+.info b{font-weight:600;white-space:nowrap}
+.info a{text-decoration:none}
+form.cf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;border:1px solid var(--line);padding:28px;border-radius:14px}
+form.cf label{display:grid;gap:6px;font-weight:500;font-size:15px}
+form.cf .full{grid-column:1/-1}
+input,textarea,select{font:16px "DM Sans",sans-serif;color:var(--ink);background:#fff;border:1px solid #d9d4cd;border-radius:8px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.ok{grid-column:1/-1;background:var(--cream);border-radius:10px;padding:16px}
+@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form.cf{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--navy);color:#cfcfe8;padding:48px max(5vw,16px) 30px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+footer .logo{background:#fff;border-radius:8px;padding:8px 12px;display:inline-block}
+footer .logo img{height:38px;display:block}
+footer nav{display:flex;flex-wrap:wrap;gap:22px;font-weight:500}
+footer nav a{text-decoration:none;color:#fff}
+footer .warn{width:100%;margin:0;color:#fff}
+footer .legal{width:100%;border-top:1px solid #34338a;padding-top:20px;color:#a9a8d6;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<a href="#inicio" aria-label="PK2U Entregas Rápidas, início"><img src="logo.jpg" alt="PK2U Entregas Rápidas" width="115" height="42"></a>
+<nav class="nav">
+<a class="hide" href="#sobre">Sobre</a>
+<a class="hide" href="#servicos">Serviços</a>
+<a class="hide" href="#flex">Envio Flex</a>
+<a class="hide" href="#cobertura">Cobertura</a>
+<a class="hide" href="#anvisa">Anvisa</a>
+<a class="hide" href="#entregador">Seja entregador</a>
+<a class="btn" href="#cotacao">Cotação</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="inicio">
+<div class="stage" id="stage">
+<img class="ph" id="ph1" src="hero.jpg" alt="Caminhão PK2U na estrada ao entardecer" fetchpriority="high">
+<img class="ph" id="ph2" src="aerial.jpg" alt="Vista aérea de um caminhão na rodovia" loading="eager">
+<div class="veil" id="veil1"></div>
+<div class="veil dark" id="veil2"></div>
+<div class="copy" id="copy1">
+<p class="kick">Soluções logísticas completas</p>
+<h1>Nascemos para ajudar. Crescemos para entregar.</h1>
+<p>Armazenagem, coletas, transferências e entregas B2C e B2B, com 8 hubs e frota própria.</p>
+<div class="acts">
+<a class="btn" href="#cotacao">Solicitar cotação <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="link" href="#servicos">Conheça os serviços</a>
+</div>
+<a class="pill" href="#flex"><b>Envio Flex</b> Temos coleta e entrega no mesmo dia para o Mercado Livre</a>
+</div>
+<div class="copy light" id="copy2">
+<p class="kick">Nossa rede</p>
+<h1>Conectados em cada rota</h1>
+<p>Da sede em Avaré até 8 hubs próprios em 4 estados, com parceiros na Bahia e na Paraíba.</p>
+</div>
+
+<div class="feat" id="feat">
+<ul>
+<li><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3zM20 13h6l4 5v4H20"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg>Transporte de cargas</li>
+<li><svg viewBox="0 0 32 32"><path d="M18 3 7 18h8l-2 11 12-16h-8z"/></svg>Envio Flex no mesmo dia</li>
+<li><svg viewBox="0 0 32 32"><path d="M16 3 28 9v14L16 29 4 23V9z"/><path d="M4 9l12 6 12-6M16 15v14"/></svg>Armazenagem e fulfillment</li>
+<li><svg viewBox="0 0 32 32"><path d="M16 3 6 7v8c0 7 4.5 11 10 13 5.5-2 10-6 10-13V7z"/><path d="m11.5 16 3 3 6-6"/></svg>Transporte regulado Anvisa</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band" id="sobre">
+<div class="wrap about">
+<div>
+<p class="kick">Sobre a PK2U</p>
+<h2>Um operador logístico completo, do interior para o Brasil</h2>
+<p class="sub">A PK2U Entregas Rápidas nasceu em Avaré/SP em dezembro de 2022. Hoje cuidamos de armazenagem, coletas, transferências entre cidades e entregas B2C e B2B, com estrutura e frota próprias e uma rede nacional de entregadores parceiros.</p>
+</div>
+<div class="nums" id="nums"></div>
+</div>
+</section>
+
+<section class="band cream" id="servicos">
+<div class="wrap">
+<div class="head">
+<div><p class="kick">Serviços</p><h2>Logística de ponta a ponta</h2></div>
+<p class="sub">Do transporte de carga à entrega na porta do cliente, cada etapa com a mesma atenção.</p>
+</div>
+<div class="cards" id="cards"></div>
+</div>
+</section>
+
+<section class="band flex" id="flex">
+<div class="wrap">
+<div class="fx-top">
+<div>
+<p class="kick">Envio Flex e marketplaces</p>
+<h2>A PK2U tem serviço de Envio Flex</h2>
+<p class="sub">Coletamos no seu galpão e entregamos no mesmo dia. Buscamos os pedidos do Mercado Livre, da Shopee e da Amazon no seu estoque e levamos até a porta do cliente, numa única passada.</p>
+</div>
+<ul class="fx-why" id="fxwhy"></ul>
+</div>
+<div class="tabs" role="tablist" aria-label="Plataformas" id="fxtabs"></div>
+<div class="panel" id="fxpanel" role="tabpanel"></div>
+<h3 class="fx-h">Como funciona</h3>
+<ol class="fx-steps" id="fxsteps"></ol>
+<h3 class="fx-h">Perguntas frequentes</h3>
+<div class="faq" id="faq"></div>
+<p class="fx-note" style="margin-top:20px">A PK2U atua como operadora logística do vendedor. As marcas citadas pertencem às suas empresas. Atendemos nas cidades dos nossos hubs; consulte sua região.</p>
+</div>
+</section>
+
+<section class="band" id="cobertura">
+<div class="wrap cov">
+<div>
+<p class="kick">Cobertura</p>
+<h2>Onde estamos</h2>
+<p class="sub">Hubs próprios em São Paulo, Paraná, Mato Grosso do Sul e Pernambuco, e operação com parceiros na Bahia e na Paraíba.</p>
+</div>
+<div class="states" id="states"></div>
+</div>
+<div class="wrap mapfig"><svg id="map" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa esquemático das rotas da PK2U saindo de Avaré"><g id="dots"></g><g id="lines"></g><g id="hubs"></g></svg></div>
+</section>
+
+<section class="band cream" id="anvisa">
+<div class="wrap cov">
+<div>
+<p class="kick">Anvisa</p>
+<h2>Transporte regulado com segurança</h2>
+<p class="sub">Somos autorizados a transportar medicamentos, cosméticos, saneantes e produtos para saúde, com 4 Autorizações de Funcionamento (AFE).</p>
+</div>
+<ol class="afe" id="afe"></ol>
+</div>
+</section>
+
+<section class="band" id="entregador">
+<div class="wrap drv">
+<div>
+<p class="kick">Seja entregador</p>
+<h2>Entregue com a PK2U na sua região</h2>
+<p class="sub">Faça parte de uma rede com mais de 1.000 entregadores parceiros em todo o país.</p>
+<a class="btn" href="https://wa.me/5514997065274?text=Ol%C3%A1!%20Quero%20ser%20entregador%20parceiro%20da%20PK2U." target="_blank" rel="noopener">Quero ser entregador</a>
+</div>
+<ul id="perks"></ul>
+</div>
+</section>
+
+<section class="band cream" id="cotacao">
+<div class="wrap ct">
+<div>
+<p class="kick">Cotação</p>
+<h2>Solicite uma cotação</h2>
+<p class="sub">Sem cadastro: preencha e a mensagem abre pronta no WhatsApp comercial.</p>
+<div class="info">
+<div><svg viewBox="0 0 24 24"><path d="M20 15.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 3.5 6.2 2 2 0 0 1 5.5 4h3l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2z"/></svg><p><small>Comercial e WhatsApp</small><a href="https://wa.me/5514997065274" target="_blank" rel="noopener"><b>+55 14 99706-5274</b></a></p></div>
+<div><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><p><small>Atendimento ao cliente</small><b>+55 11 3500-6200</b></p></div>
+<div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p><small>Sede</small>Rodovia João Mellão (SP-255), km 266, Zona Rural, Avaré/SP, CEP 18709-899</p></div>
+</div>
+</div>
+<form class="cf" id="cf" style="background:#fff">
+<label>Nome ou empresa<input id="nm" name="nm" required autocomplete="organization"></label>
+<label>Telefone<input id="tel" name="tel" required inputmode="tel" autocomplete="tel"></label>
+<label>Origem (cidade/UF)<input id="de" name="de" required></label>
+<label>Destino (cidade/UF)<input id="para" name="para" required></label>
+<label>Serviço<select id="tipo" name="tipo"></select></label>
+<label>Pedidos por dia<select id="vol" name="vol"><option>Não se aplica</option><option>Até 10</option><option>11 a 30</option><option>31 a 100</option><option>Mais de 100</option></select></label>
+<label class="full">Detalhes da carga<textarea id="obs" name="obs" placeholder="Ex.: 12 volumes, 300 kg, coleta semanal"></textarea></label>
+<div class="full"><button class="btn" type="submit">Montar mensagem</button></div>
+</form>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<span class="logo"><img src="logo.jpg" alt="PK2U Entregas Rápidas" width="104" height="38"></span>
+<nav><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#flex">Envio Flex</a><a href="#cobertura">Cobertura</a><a href="#anvisa">Anvisa</a><a href="#entregador">Seja entregador</a><a href="#cotacao">Cotação</a><a href="https://instagram.com/pk2u_entregasrapidas" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/pk2u-entregas-r%C3%A1pidas" target="_blank" rel="noopener">LinkedIn</a></nav>
+<p class="warn">Atenção a golpes: os canais oficiais da PK2U são os listados nesta página. Em caso de dúvida sobre cobranças ou contatos, confirme pelo WhatsApp comercial.</p>
+<p class="legal">© 2026 PK2U Tecnologia e Serviços de Entrega Ltda · CNPJ 48.940.330/0001-93 · Fundada em 20/12/2022 em Avaré/SP</p>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+// mapa esquemático da rede (posições aproximadas, sede no centro)
+const nodes=[
+['Avaré, sede',[860,600],[300,700],2,'start'],
+['Ourinhos',[700,690],[200,790],1,'end'],
+['Lins',[830,440],[230,540],1,'start'],
+['Tupã',[640,500],[150,620],1,'end'],
+['Maringá',[560,660],[210,880],1,'start'],
+['Cascavel',[460,800],[110,950],1,'start'],
+['Dourados',[400,560],[80,760],1,'start'],
+['Jaboatão dos Guararapes',[1340,200],[520,430],1,'end'],
+['Paraíba (parceiros)',[1380,90],[540,360],0,'end'],
+['Bahia (parceiros)',[1180,340],[470,520],0,'end']];
+const curve=([x1,y1],[x2,y2])=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,n=Math.hypot(dx,dy)||1,o=Math.min(160,n*.22);return`M${x1} ${y1} Q${(mx+dy/n*o).toFixed(1)} ${(my-dx/n*o).toFixed(1)} ${x2} ${y2}`};
+let routes=[],hbEls=[],mode=-1;
+const buildMap=()=>{const m=innerWidth<700?1:0;if(m===mode)return;mode=m;
+const VW=m?600:1600,VH=m?1000:900;$('map').setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+let dt='';for(let y=20;y<VH;y+=30)for(let x=20;x<VW;x+=30)dt+=`<circle cx="${x}" cy="${y}" r="1.6"/>`;
+$('dots').innerHTML=`<g fill="#e9dccb">${dt}</g>`;
+const pos=n=>m?[n[2][0],Math.round(380+(n[2][1]-360)*.95)]:n[1],HQ=pos(nodes[0]),rest=nodes.slice(1),fs=m?20:21;
+$('lines').innerHTML=rest.map(n=>`<path d="${curve(HQ,pos(n))}" fill="none" stroke="#eb832e" stroke-width="${n[3]?4:3}" stroke-linecap="round" ${n[3]?'':'stroke-dasharray="2 10"'}/>`).join('');
+const lab=(x,y,t,anc,sz,w)=>`<text x="${x}" y="${y+7}" text-anchor="${anc}" font-family="DM Sans,sans-serif" font-size="${sz}" font-weight="${w}" fill="#1d1c62" stroke="#fbf6ef" stroke-width="6" paint-order="stroke">${t}</text>`;
+$('hubs').innerHTML=rest.map(n=>{const[x,y]=pos(n),dx=n[4]==='start'?18:-18;return`<g class="hb"><circle cx="${x}" cy="${y}" r="${n[3]?10:8}" fill="${n[3]?'#1d1c62':'#fbf6ef'}" stroke="${n[3]?'#fff':'#1d1c62'}" stroke-width="3"/>${lab(x+dx,y,n[0],n[4],fs,500)}</g>`}).join('')+`<g><circle cx="${HQ[0]}" cy="${HQ[1]}" r="22" fill="#eb832e" opacity=".25"/><circle cx="${HQ[0]}" cy="${HQ[1]}" r="12" fill="#eb832e" stroke="#fff" stroke-width="3"/>${lab(HQ[0]+(m?-34:30),HQ[1]+(m?42:0),nodes[0][0],'start',fs+3,600)}</g>`;
+routes=[...$('lines').children].map(el=>{if(el.getAttribute('stroke-dasharray'))return[el,0];const l=el.getTotalLength();el.style.strokeDasharray=l;el.style.strokeDashoffset=l;return[el,l]});
+hbEls=[...document.querySelectorAll('.hb')]};
+buildMap();
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const drawRoutes=k=>routes.forEach(([el,l],i)=>{const q=cl((k-i/(routes.length+3))*3);if(l)el.style.strokeDashoffset=l*(1-q);else el.style.opacity=q;hbEls[i].style.opacity=q>.95?1:.3});
+const hero=document.querySelector('.hero'),p1=$('ph1'),p2=$('ph2'),v1=$('veil1'),v2=$('veil2'),c1=$('copy1'),c2=$('copy2'),feat=$('feat');
+const cl=v=>Math.max(0,Math.min(1,v));
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const frame=()=>{
+const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight+68;
+const p=reduce?0:cl(-r.top/span);
+const a=ease(cl(p/.55));         // câmera se aproxima do caminhão
+const m=ease(cl((p-.4)/.22));    // corte suave para a vista aérea
+const z=ease(cl((p-.45)/.55));   // vista aérea se afasta
+p1.style.transform=`scale(${1+a*.55})`;p1.style.opacity=1-m;v1.style.opacity=1-m;
+p2.style.opacity=m;v2.style.opacity=m;p2.style.transform=`scale(${1.45-z*.45})`;
+c1.style.opacity=1-cl((p-.22)/.14);c1.style.pointerEvents=p>.33?'none':'auto';
+feat.style.opacity=1-cl((p-.28)/.12);
+c2.style.opacity=cl((p-.55)/.12);
+};
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{frame();tick=false})}},{passive:true});
+addEventListener('resize',()=>{const was=mode;buildMap();if(was!==mode)drawRoutes(shown?1:0);frame()});
+if(reduce){hero.style.height='auto';$('stage').style.position='relative'}
+let shown=false;
+const mapObs=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!shown){shown=true;mapObs.disconnect();if(reduce){drawRoutes(1);return}const t0=performance.now();const step=t=>{const k=ease(cl((t-t0)/2200));drawRoutes(k);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}},{threshold:.35});
+mapObs.observe(document.querySelector('.mapfig'));
+drawRoutes(0);
+frame();
+
+// números
+const nums=[['8','hubs próprios em 4 estados'],['6','estados atendidos em 4 regiões'],['20','veículos próprios, do VUC à carreta'],['1.000+','entregadores parceiros ativos']];
+$('nums').innerHTML=nums.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+
+// serviços
+const ic={
+truck:'<path d="M3 14h28v20H3zM31 20h9l8 8v6H31"/><circle cx="12" cy="38" r="4"/><circle cx="40" cy="38" r="4"/>',
+pin:'<path d="M26 47s-15-13-15-23a15 15 0 0 1 30 0c0 10-15 23-15 23z"/><circle cx="26" cy="24" r="5"/>',
+box:'<path d="M26 4 46 14v24L26 48 6 38V14z"/><path d="M6 14l20 10 20-10M26 24v24"/>',
+med:'<rect x="6" y="14" width="40" height="30" rx="5"/><path d="M18 14V8h16v6M26 22v14M19 29h14"/>'};
+const svcs=[
+['truck','Transporte',['Carga dedicada','Carga fracionada','Transferência intermunicipal']],
+['pin','Coletas e entregas',['Envio Flex Mercado Livre, no mesmo dia','First mile e last mile','Distribuição para marketplaces']],
+['box','Serviços de hub',['Armazenagem e cross-docking','Fulfillment para e-commerce','Logística B2B']],
+['med','Transporte regulado',['Medicamentos e insumos','Cosméticos e higiene','Saneantes e produtos para saúde']]];
+$('cards').innerHTML=svcs.map(([i,t,l])=>`<article class="card"><svg viewBox="0 0 52 52">${ic[i]}</svg><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('tipo').innerHTML=[...svcs.flatMap(s=>s[2]),'Envio Flex Mercado Livre','Coleta e entrega Shopee','Coleta e entrega Amazon','Outros marketplaces'].map(x=>`<option>${x}</option>`).join('');
+
+const states=[['São Paulo','SP',['Avaré (sede)','Tupã','Lins','Ourinhos'],1],['Paraná','PR',['Cascavel','Maringá'],1],['Mato Grosso do Sul','MS',['Dourados'],1],['Pernambuco','PE',['Jaboatão dos Guararapes'],1],['Bahia','BA',['Operação com parceiros'],0],['Paraíba','PB',['Operação com parceiros'],0]];
+$('states').innerHTML=states.map(([n,uf,c,own])=>`<div class="st${own?'':' pt'}"><span class="uf">${uf}</span><div><b>${n}</b><small>${c.join(', ')}</small></div></div>`).join('');
+
+const afe=[['701','Medicamentos e insumos farmacêuticos','0044944268'],['728','Cosméticos, perfumes e higiene','0044945264'],['737','Saneantes domissanitários','0044815263'],['862','Produtos para saúde','0044946261']];
+$('afe').innerHTML=afe.map(([c,t,n])=>`<li><span class="cls">Classe ${c}</span><b>${t}</b><small>AFE nº ${n}</small></li>`).join('');
+
+const perks=[['Entregas na sua região','Rotas de coleta e entrega perto de onde você está.'],['Rede nacional','Mais de 1.000 parceiros ativos em todo o Brasil.'],['Estrutura de apoio','8 hubs próprios para coleta e distribuição.']];
+$('perks').innerHTML=perks.map(([t,d])=>`<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><p><b>${t}</b><span>${d}</span></p></li>`).join('');
+
+// marketplaces
+const fxwhy=[['Mesmo dia','Pedidos coletados até o horário de corte chegam ao comprador no mesmo dia.'],['Anúncios mais atrativos','Com o Flex, seus anúncios mostram a opção de entrega rápida.'],['Reputação protegida','Entregas no prazo ajudam a manter sua reputação no verde.'],['Proposta para o seu volume','Valores combinados de acordo com quantos pedidos você envia por dia.']];
+$('fxwhy').innerHTML=fxwhy.map(([t,d])=>`<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><p><b>${t}</b><span>${d}</span></p></li>`).join('');
+const plats=[
+['ml','Mercado Livre Flex','Envio Flex no mesmo dia','Somos a transportadora do seu Envio Flex. Você ativa o Flex na sua conta do Mercado Livre, separa os pedidos até o horário de corte e a PK2U coleta no seu endereço e entrega no mesmo dia, com a entrega confirmada no app.',['Ative o Flex nas configurações de envio e defina sua área','Embale e etiquete até o horário de corte combinado','Coletamos, entregamos e a entrega aparece confirmada na sua conta']],
+['shopee','Shopee','Seus pedidos da Shopee sem sair da loja','Coletamos os pacotes no seu endereço e levamos até o ponto de entrega indicado para a sua conta, ou direto ao comprador quando a modalidade permite. Para quem vende muito, combinamos coleta diária.',['Coleta diária ou agendada','Levamos ao ponto da Shopee ou ao comprador','Ideal para quem tem volume todos os dias']],
+['amazon','Amazon','Envio dos pedidos da Amazon','Retiramos os pedidos no seu endereço e levamos até o ponto ou centro indicado pela Amazon para a sua modalidade de envio, no prazo da plataforma.',['Coleta no seu endereço','Transporte até o ponto ou centro indicado','Atenção aos prazos de postagem']],
+['outras','Outras plataformas','Magalu, TikTok Shop, Shein e loja própria','Também atendemos vendedores de outros marketplaces e de lojas virtuais próprias. Além da coleta e entrega, temos armazenagem e fulfillment: guardamos seu estoque, separamos e despachamos os pedidos.',['Coleta e entrega para qualquer plataforma','Armazenagem e fulfillment nos nossos hubs','Uma operação só para todos os seus canais']]];
+let cur=0;
+const showTab=i=>{cur=i;[...$('fxtabs').children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});const[,n,t,d,l]=plats[i];
+const msg=encodeURIComponent(`Olá! Vendo na plataforma ${n} e quero saber sobre entregas com a PK2U.`);
+$('fxpanel').innerHTML=`<div><h3>${t}</h3><p>${d}</p><a class="btn" href="https://wa.me/5514997065274?text=${msg}" target="_blank" rel="noopener">Falar sobre ${n==='Outras plataformas'?'minha plataforma':n} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+$('fxpanel').setAttribute('aria-labelledby','tab-'+plats[i][0])};
+$('fxtabs').innerHTML=plats.map(([id,n])=>`<button type="button" role="tab" id="tab-${id}" aria-controls="fxpanel">${n}</button>`).join('');
+[...$('fxtabs').children].forEach((b,i)=>b.addEventListener('click',()=>showTab(i)));
+$('fxtabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const n=(cur+(e.key==='ArrowRight'?1:plats.length-1))%plats.length;showTab(n);$('fxtabs').children[n].focus()});
+showTab(0);
+const fxi={on:'<rect x="6" y="5" width="24" height="26" rx="3"/><path d="M12 13h12M12 19h12M12 25h7"/>',pick:'<path d="M3 11h18v14H3zM21 15h7l5 6v4H21"/><circle cx="9" cy="28" r="3"/><circle cx="27" cy="28" r="3"/>',road:'<path d="M18 33s-11-9.5-11-17a11 11 0 0 1 22 0c0 7.5-11 17-11 17z"/><circle cx="18" cy="16" r="4"/>',ok:'<circle cx="18" cy="18" r="14"/><path d="m11 18 5 5 9-10"/>'};
+const fxs=[['on','Você vende','O pedido chega pela plataforma e você separa e embala os pacotes.'],['pick','Nós coletamos','Um entregador PK2U retira os pacotes no seu endereço, no horário combinado.'],['road','Levamos','Direto ao comprador ou ao ponto da plataforma, conforme a modalidade de envio.'],['ok','Entregue','A entrega fica registrada e o comprador acompanha pela plataforma.']];
+const faq=[['O que é o Envio Flex?','É a modalidade do Mercado Livre em que o vendedor, com uma transportadora parceira, entrega os pedidos na própria região com mais rapidez. O anúncio passa a mostrar a opção de entrega rápida.'],['Preciso ter o Flex ativado na minha conta?','Para os pedidos do Mercado Livre, sim. O Flex é ativado nas configurações de envio da sua conta. Se tiver dúvida, nossa equipe ajuda no passo a passo.'],['Vocês atendem quais marketplaces?','Mercado Livre, Shopee e Amazon, além de outras plataformas e lojas próprias. Coletamos os pedidos de todos os canais juntos, no seu endereço.'],['Até que horas vocês coletam?','O horário de corte e a janela de coleta são combinados na proposta, de acordo com o seu endereço e o volume de pedidos.'],['Quais regiões vocês atendem?','Informe o seu endereço de coleta ao pedir a proposta e confirmamos a cobertura para as suas entregas.'],['Como acompanho as entregas?','Cada pacote é conferido na coleta. Nos pedidos do Mercado Livre, a entrega aparece confirmada direto na sua conta.']];
+$('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+$('fxsteps').innerHTML=fxs.map(([i,t,d])=>`<li><svg viewBox="0 0 36 36">${fxi[i]}</svg><b>${t}</b><span>${d}</span></li>`).join('');
+
+// cotação pelo WhatsApp
+$('cf').addEventListener('submit',e=>{e.preventDefault();const f=e.target;f.querySelector('.ok')?.remove();
+const msg=`Olá, PK2U! Quero uma cotação.\nNome/empresa: ${f.nm.value.trim()}\nTelefone: ${f.tel.value.trim()}\nOrigem: ${f.de.value.trim()}\nDestino: ${f.para.value.trim()}\nServiço: ${f.tipo.value}\nPedidos por dia: ${f.vol.value}\nDetalhes: ${f.obs.value.trim()||'-'}`;
+const o=document.createElement('div');o.className='ok';const t=document.createElement('p');t.textContent='Mensagem pronta. Toque para enviar pelo WhatsApp comercial:';const l=document.createElement('a');l.className='btn';l.style.marginTop='12px';l.href='https://wa.me/5514997065274?text='+encodeURIComponent(msg);l.target='_blank';l.rel='noopener';l.textContent='Enviar no WhatsApp';o.append(t,l);f.appendChild(o)});
+}
+</script>
+</body>
+</html>
